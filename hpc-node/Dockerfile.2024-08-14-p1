@@ -1,0 +1,7 @@
+FROM jlphillips/hpc-node:2024-08-14
+
+# SSH - execution
+COPY startup.bash /usr/local/bin/.
+WORKDIR /srv/hpc-node
+CMD ["/usr/local/bin/startup.bash"]
+

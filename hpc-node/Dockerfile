@@ -1,1 +1,1 @@
-Dockerfile.ubuntu22-apptainer
+Dockerfile.2026-09-07

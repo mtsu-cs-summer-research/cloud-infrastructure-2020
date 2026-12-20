@@ -9,9 +9,24 @@
 dpkg-reconfigure -f noninteractive openssh-server
 chmod 600 /etc/ssh/*_key
 
+if [ -f /etc/sssd/sssd.conf.tmp ]; then
+  echo "Configuring /etc/sssd/sssd.conf"
+  cat /etc/sssd/sssd.conf.tmp > /etc/sssd/sssd.conf
+  chmod 600 /etc/sssd/sssd.conf
+  chown root:root /etc/sssd/sssd.conf
+fi
+
+if [ -f /etc/krb5.conf.tmp ]; then
+  echo "Configuring /etc/krb5.conf"
+  cat /etc/krb5.conf.tmp > /etc/krb5.conf
+  chmod 644 /etc/krb5.conf
+  chown root:root /etc/krb5.conf
+fi
+
 if [ -f /etc/munge/munge.key.tmp ]; then
   echo "Configuring node for mpi cluster: `hostname`"
-  cp /etc/munge/munge.key.tmp /etc/munge/munge.key
+  cat /etc/munge/munge.key.tmp > /etc/munge/munge.key
+  chmod 600 /etc/munge/munge.key
   chown munge:munge /etc/munge/munge.key
 
   systemctl enable munge
